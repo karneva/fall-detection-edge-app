@@ -53,11 +53,9 @@ python -m training.experiments.run_progression --stages A,R --folds 0-4 --seeds 
 
 ## 4. 작업 방식 (지금까지 지킨 것)
 
-- 커밋 작성자는 본인 git 계정만 씀 (Co-Authored-By 같은 AI 표시 없음)
 - 커밋 메시지는 `[feat]: ...`, `[fix]: ...`, `[docs]: ...` 형식, 한국어
 - 하루 작업이 끝나면 의미 단위로 커밋. push는 요청할 때만
-- 모든 변경은 같은 5-fold, 사건 단위 지표로 측정하고 채택 여부를 정함 ([ROADMAP.md](ROADMAP.md)의 채택 규칙)
+- 모든 변경은 같은 5-fold, 사건 단위 지표로 측정 ([ROADMAP.md](ROADMAP.md)의 채택 규칙. 엄격히 통과하지 못한 앞단 개선(R1·R2·회전 폴백)은 측정 뒤 판단으로 켬)
 - 운영 동작을 바꾸는 개선(R1, 회전 폴백)은 기본값을 기존 동작으로 두고 측정 뒤 결정
 - 운영 엔진 판정이 바뀌는 변경은 `tests/test_level1_golden.py`로 확인 (의도된 변경일 때만 `--regen`)
-- README에는 "한계" 섹션을 두지 않음
 - Jetson 기기는 더 이상 없음: 지연·최적화 비교는 노트북에서 측정

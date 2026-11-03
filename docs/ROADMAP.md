@@ -453,9 +453,9 @@ Jetson을 더 이상 쓸 수 없어(2026-10-18) 최적화 측정은 노트북(RT
   환경에서 다시 측정
 - `MODEL_STUDY.md` 갱신 (E*, G, P, R, T, S 단계, 지연 표, 라벨 효율 곡선), README에 문제 정의 -> 해결 -> 수치 흐름 요약
 
-### 협업 방식 (Day 5부터 병행)
+### 협업 방식
 
-- 기능 단위 브랜치와 PR. PR 설명에 변경 이유, 실험 수치, 검증 방법을 쓰고 리뷰 코멘트와 반영 내용을 남김
+- (계획만, 하지 않음) 기능 단위 브랜치와 PR. 실제로는 혼자 작업해 master에 바로 커밋했고, 리뷰(Claude 리뷰 에이전트)의 반영 내용은 커밋 메시지에 남김
 - `.github/workflows/tests.yml` (완료): 표준 라이브러리 테스트(Python 3.10, 3.13)와 numpy/CPU torch 전체 테스트를
   GitHub Actions에서 실행. 데이터·가중치·ultralytics·CUDA가 필요한 테스트는 skip
 - [owner] push와 PR 생성
