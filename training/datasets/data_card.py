@@ -869,7 +869,7 @@ def findings(agg: Dict[str, Any]) -> List[str]:
                    f"{sum(low_on.values())}/{n_on}"
                    + (f" ({', '.join(f'{d} {n}' for d, n in low_on.items())})" if low_on else "")
                    + f"뿐이지만, 누운 뒤 검출 비율 < {LOW_PRESENT:g}인 낙상 클립은 {lp}입니다. "
-                   "낙상 동작은 보이는데 바닥에 누운 뒤 사람을 놓치는 경우가 많습니다. Le2i 누락 8개를 영상으로 보니 6개는 "
+                   "낙상 동작은 보이는데 바닥에 누운 뒤 사람을 놓치는 경우가 많습니다. Le2i 누락 8개의 프레임을 Claude(비전 모델)로 확인했을 때(사람 검수 없음) 6개는 "
                    "매트 위에 누운 사람이 보이는데 놓쳤고(어두운 옷, 어두운 조명 포함), 2개는 탁자·담요에 상당 부분 "
                    "가려져 있었습니다. 포즈 모델 개선(P)의 목표 장면은 누운 자세입니다.")
     if agg["mcfd_cams"]:
@@ -910,7 +910,7 @@ LE2I_NOTE = """\
 - 출처: manifest의 subject/cam은 OmniFall `labels__le2i.csv` 값을 그대로 씁니다 (build_manifest `read_omnifall`).
   Le2i 원본에는 배우 번호가 없고, OmniFall README는 Le2i를 "9 subjects, 6 different rooms"로 적고 있어 0~8의 9개 값과 맞습니다.
   cam은 장면 폴더와 1:1입니다 (cam 1~6 = Coffee_room_01, Coffee_room_02, Home_01, Home_02, Lecture_room, Office).
-- 육안 확인: subject별로 장면이 다른 클립 6~16개의 낙상 직전 프레임을 겹쳐 보았을 때 s0(가장 많은 67개), s1, s7은
+- 프레임 확인(Claude 비전 모델, 사람 검수 없음): subject별로 장면이 다른 클립 6~16개의 낙상 직전 프레임을 겹쳐 보았을 때 s0(가장 많은 67개), s1, s7은
   장면이 바뀌어도 같은 사람으로 보였습니다 (옷은 장면마다 다름). 표본 확인이라 모든 클립을 검증한 것은 아닙니다.
 - 결과: 모든 주요 subject가 여러 장면에 나오고 s0 한 명이 Le2i의 약 35%입니다. 그래서
   - 교차 피험자 분할(OmniFall cs: 학습 s0,1,3,4,6,8 / 검증 s5 / 테스트 s2,7)은 가능하지만 장면(배경, 카메라)은 학습과 테스트에 함께 들어갑니다.
